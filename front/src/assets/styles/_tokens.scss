@@ -1,82 +1,189 @@
-// Design System Color Tokens - OKLCH Format
-// Based on design-system-profile.json
+// ============================================
+// Design System Tokens
+// Based on Modern Dashboard Design System v1.0.0
+// ============================================
 
+// Color System using OKLCH
+// Dark mode first approach with light mode variants
+
+// Light Theme Colors
+$light-background: oklch(0.8452 0 0);
+$light-foreground: oklch(0.2393 0 0);
+$light-primary: oklch(0.5016 0.1887 27.4816);
+$light-primary-foreground: oklch(1.0000 0 0);
+$light-secondary: oklch(0.4955 0.0896 126.1858);
+$light-secondary-foreground: oklch(1.0000 0 0);
+$light-accent: oklch(0.5880 0.0993 245.7394);
+$light-accent-foreground: oklch(1.0000 0 0);
+$light-destructive: oklch(0.7076 0.1975 46.4558);
+$light-destructive-foreground: oklch(0 0 0);
+$light-muted: oklch(0.7826 0 0);
+$light-muted-foreground: oklch(0.4091 0 0);
+$light-card: oklch(0.7572 0 0);
+$light-border: oklch(0.4313 0 0);
+
+// Dark Theme Colors (Default)
+$dark-background: oklch(0.2178 0 0);
+$dark-foreground: oklch(0.9067 0 0);
+$dark-primary: oklch(0.6083 0.2090 27.0276);
+$dark-primary-foreground: oklch(1.0000 0 0);
+$dark-secondary: oklch(0.6423 0.1467 133.0145);
+$dark-secondary-foreground: oklch(0 0 0);
+$dark-accent: oklch(0.7482 0.1235 244.7492);
+$dark-accent-foreground: oklch(0 0 0);
+$dark-destructive: oklch(0.7839 0.1719 68.0943);
+$dark-destructive-foreground: oklch(0 0 0);
+$dark-muted: oklch(0.2645 0 0);
+$dark-muted-foreground: oklch(0.7058 0 0);
+$dark-card: oklch(0.2850 0 0);
+$dark-border: oklch(0.4091 0 0);
+
+// Chart Colors (consistent across themes)
+$chart-1: oklch(0.6083 0.2090 27.0276); // Primary - Coral/Red
+$chart-2: oklch(0.6423 0.1467 133.0145); // Secondary - Green
+$chart-3: oklch(0.7482 0.1235 244.7492); // Accent - Purple
+$chart-4: oklch(0.7839 0.1719 68.0943); // Destructive - Yellow/Orange
+$chart-5: oklch(0.5 0.05 200); // Neutral
+
+// Active theme tokens (default to dark)
 :root {
-  // Light Mode Colors
-  --background: oklch(0.8452 0 0);
-  --foreground: oklch(0.2393 0 0);
-  --primary: oklch(0.5016 0.1887 27.4816);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.4955 0.0896 126.1858);
-  --secondary-foreground: oklch(1.0000 0 0);
-  --accent: oklch(0.5880 0.0993 245.7394);
-  --accent-foreground: oklch(1.0000 0 0);
-  --destructive: oklch(0.7076 0.1975 46.4558);
-  --destructive-foreground: oklch(0 0 0);
-  --muted: oklch(0.7826 0 0);
-  --muted-foreground: oklch(0.4091 0 0);
-  --card: oklch(0.7572 0 0);
-  --border: oklch(0.4313 0 0);
-  --input: oklch(0.7572 0 0);
-  --ring: oklch(0.5016 0.1887 27.4816);
-  --sidebar: oklch(0.7200 0 0);
+  --background: #{$dark-background};
+  --foreground: #{$dark-foreground};
+  --primary: #{$dark-primary};
+  --primary-foreground: #{$dark-primary-foreground};
+  --secondary: #{$dark-secondary};
+  --secondary-foreground: #{$dark-secondary-foreground};
+  --accent: #{$dark-accent};
+  --accent-foreground: #{$dark-accent-foreground};
+  --destructive: #{$dark-destructive};
+  --destructive-foreground: #{$dark-destructive-foreground};
+  --muted: #{$dark-muted};
+  --muted-foreground: #{$dark-muted-foreground};
+  --card: #{$dark-card};
+  --border: #{$dark-border};
 
-  // Chart Colors
-  --chart-1: var(--primary);
-  --chart-2: var(--secondary);
-  --chart-3: var(--accent);
-  --chart-4: var(--destructive);
-  --chart-5: var(--muted);
-
-  // Shadows - Light Mode
-  --shadow-xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.20);
-  --shadow-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 1px 2px -1px hsl(0 0% 0% / 0.40);
-  --shadow-md: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 2px 4px -1px hsl(0 0% 0% / 0.40);
-  --shadow-lg: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 4px 6px -1px hsl(0 0% 0% / 0.40);
-  --shadow-xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 8px 10px -1px hsl(0 0% 0% / 0.40);
+  --chart-1: #{$chart-1};
+  --chart-2: #{$chart-2};
+  --chart-3: #{$chart-3};
+  --chart-4: #{$chart-4};
+  --chart-5: #{$chart-5};
 }
 
-// Dark Mode Colors - Applied with .dark class
-.dark {
-  --background: oklch(0.2178 0 0);
-  --foreground: oklch(0.9067 0 0);
-  --primary: oklch(0.6083 0.2090 27.0276);
-  --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.6423 0.1467 133.0145);
-  --secondary-foreground: oklch(0 0 0);
-  --accent: oklch(0.7482 0.1235 244.7492);
-  --accent-foreground: oklch(0 0 0);
-  --destructive: oklch(0.7839 0.1719 68.0943);
-  --destructive-foreground: oklch(0 0 0);
-  --muted: oklch(0.2645 0 0);
-  --muted-foreground: oklch(0.7058 0 0);
-  --card: oklch(0.2850 0 0);
-  --border: oklch(0.4091 0 0);
-  --input: oklch(0.2850 0 0);
-  --ring: oklch(0.6083 0.2090 27.0276);
-  --sidebar: oklch(0.1900 0 0);
-
-  // Shadows - Dark Mode (stronger)
-  --shadow-xs: 0px 2px 5px 0px hsl(0 0% 0% / 0.30);
-  --shadow-sm: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 1px 2px -1px hsl(0 0% 0% / 0.60);
-  --shadow-md: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 2px 4px -1px hsl(0 0% 0% / 0.60);
-  --shadow-lg: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 4px 6px -1px hsl(0 0% 0% / 0.60);
-  --shadow-xl: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 8px 10px -1px hsl(0 0% 0% / 0.60);
+// Light theme override
+.light-theme {
+  --background: #{$light-background};
+  --foreground: #{$light-foreground};
+  --primary: #{$light-primary};
+  --primary-foreground: #{$light-primary-foreground};
+  --secondary: #{$light-secondary};
+  --secondary-foreground: #{$light-secondary-foreground};
+  --accent: #{$light-accent};
+  --accent-foreground: #{$light-accent-foreground};
+  --destructive: #{$light-destructive};
+  --destructive-foreground: #{$light-destructive-foreground};
+  --muted: #{$light-muted};
+  --muted-foreground: #{$light-muted-foreground};
+  --card: #{$light-card};
+  --border: #{$light-border};
 }
 
-// Transition Durations
+// Spacing Scale
+$spacing-0: 0;
+$spacing-1: 0.25rem;
+$spacing-2: 0.5rem;
+$spacing-3: 0.75rem;
+$spacing-4: 1rem;
+$spacing-5: 1.25rem;
+$spacing-6: 1.5rem;
+$spacing-8: 2rem;
+$spacing-10: 2.5rem;
+$spacing-12: 3rem;
+$spacing-16: 4rem;
+$spacing-20: 5rem;
+$spacing-24: 6rem;
+
+// Border Radius (Zero for sharp aesthetic)
+$radius-none: 0px;
+$radius-sm: 0px;
+$radius-md: 0px;
+$radius-lg: 0px;
+$radius-xl: 0px;
+$radius-full: 0px;
+
+// Shadows
+$shadow-light-xs: 0px 2px 4px 0px hsl(0 0% 0% / 0.20);
+$shadow-light-sm: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 1px 2px -1px hsl(0 0% 0% / 0.40);
+$shadow-light-md: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 2px 4px -1px hsl(0 0% 0% / 0.40);
+$shadow-light-lg: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 4px 6px -1px hsl(0 0% 0% / 0.40);
+$shadow-light-xl: 0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 8px 10px -1px hsl(0 0% 0% / 0.40);
+
+$shadow-dark-xs: 0px 2px 5px 0px hsl(0 0% 0% / 0.30);
+$shadow-dark-sm: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 1px 2px -1px hsl(0 0% 0% / 0.60);
+$shadow-dark-md: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 2px 4px -1px hsl(0 0% 0% / 0.60);
+$shadow-dark-lg: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 4px 6px -1px hsl(0 0% 0% / 0.60);
+$shadow-dark-xl: 0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 8px 10px -1px hsl(0 0% 0% / 0.60);
+
+// Active shadows (default to dark)
 :root {
-  --transition-fast: 100ms ease-in-out;
-  --transition-default: 150ms ease-in-out;
-  --transition-slow: 300ms ease-in-out;
+  --shadow-xs: #{$shadow-dark-xs};
+  --shadow-sm: #{$shadow-dark-sm};
+  --shadow-md: #{$shadow-dark-md};
+  --shadow-lg: #{$shadow-dark-lg};
+  --shadow-xl: #{$shadow-dark-xl};
 }
 
-// Border Radius - All zero for sharp aesthetic
-:root {
-  --radius-none: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-full: 0px;
+.light-theme {
+  --shadow-xs: #{$shadow-light-xs};
+  --shadow-sm: #{$shadow-light-sm};
+  --shadow-md: #{$shadow-light-md};
+  --shadow-lg: #{$shadow-light-lg};
+  --shadow-xl: #{$shadow-light-xl};
 }
+
+// Typography Scale
+$text-xs: 0.75rem;
+$text-sm: 0.875rem;
+$text-base: 1rem;
+$text-lg: 1.125rem;
+$text-xl: 1.25rem;
+$text-2xl: 1.5rem;
+$text-3xl: 1.875rem;
+$text-4xl: 2.25rem;
+$text-5xl: 3rem;
+
+// Font Weights
+$font-normal: 400;
+$font-medium: 500;
+$font-semibold: 600;
+$font-bold: 700;
+
+// Font Families
+$font-sans: "Oxanium", sans-serif;
+$font-mono: "Source Code Pro", monospace;
+$font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+// Breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// Transitions
+$transition-default: 150ms ease-in-out;
+$transition-slow: 300ms ease-in-out;
+$transition-fast: 100ms ease-in-out;
+
+// Layout values
+$sidebar-width: 280px;
+$sidebar-width-collapsed: 60px;
+$topbar-height: 70px;
+
+// Z-index scale
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;

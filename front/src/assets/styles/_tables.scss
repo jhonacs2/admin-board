@@ -1,0 +1,400 @@
+// ============================================
+// Tables & Data Display
+// ============================================
+
+@import 'tokens';
+
+// Base table
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $text-base;
+  color: var(--foreground);
+  background-color: var(--card);
+
+  thead {
+    background-color: var(--muted);
+    border-bottom: 2px solid var(--border);
+
+    th {
+      padding: $spacing-4;
+      text-align: left;
+      font-weight: $font-semibold;
+      font-size: $text-sm;
+      color: var(--foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color $transition-default;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: var(--muted);
+      }
+    }
+
+    td {
+      padding: $spacing-4;
+      vertical-align: middle;
+    }
+  }
+}
+
+// Table variants
+.table-bordered {
+  border: 1px solid var(--border);
+
+  th,
+  td {
+    border: 1px solid var(--border);
+  }
+}
+
+.table-striped {
+  tbody tr:nth-child(even) {
+    background-color: var(--muted);
+  }
+}
+
+// Table with row selection
+.table-selectable {
+  tbody tr {
+    cursor: pointer;
+
+    &.selected {
+      background-color: var(--muted);
+      border-left: 3px solid var(--primary);
+    }
+  }
+}
+
+// Sortable table headers
+.table-sortable {
+  th {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: $spacing-8;
+
+    &:hover {
+      background-color: var(--border);
+    }
+
+    &.sortable::after {
+      content: '⇅';
+      position: absolute;
+      right: $spacing-4;
+      opacity: 0.3;
+    }
+
+    &.sort-asc::after {
+      content: '↑';
+      opacity: 1;
+    }
+
+    &.sort-desc::after {
+      content: '↓';
+      opacity: 1;
+    }
+  }
+}
+
+// Compact table
+.table-sm {
+  thead th,
+  tbody td {
+    padding: $spacing-2 $spacing-3;
+    font-size: $text-sm;
+  }
+}
+
+// Large table
+.table-lg {
+  thead th,
+  tbody td {
+    padding: $spacing-6;
+    font-size: $text-lg;
+  }
+}
+
+// Responsive table wrapper
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  @media (max-width: $breakpoint-md) {
+    .table {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  }
+}
+
+// Table actions cell
+.table-actions {
+  display: flex;
+  gap: $spacing-2;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  margin-top: $spacing-6;
+  list-style: none;
+  padding: 0;
+}
+
+.pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: $spacing-2 $spacing-3;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: var(--foreground);
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  cursor: pointer;
+  transition: all $transition-default;
+  text-decoration: none;
+
+  &:hover:not(.disabled):not(.active) {
+    background-color: var(--muted);
+    border-color: var(--foreground);
+  }
+
+  &.active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.pagination-prev,
+.pagination-next {
+  font-weight: $font-semibold;
+}
+
+// Simple pagination (prev/next only)
+.pagination-simple {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $spacing-6;
+
+  .pagination-info {
+    font-size: $text-sm;
+    color: var(--muted-foreground);
+  }
+
+  .pagination-controls {
+    display: flex;
+    gap: $spacing-2;
+  }
+}
+
+// Breadcrumb
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  list-style: none;
+  padding: 0;
+  margin-bottom: $spacing-4;
+  font-size: $text-sm;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  color: var(--muted-foreground);
+
+  a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color $transition-default;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+
+  &.active {
+    color: var(--foreground);
+    font-weight: $font-medium;
+  }
+
+  &:not(:last-child)::after {
+    content: '/';
+    margin-left: $spacing-2;
+    color: var(--border);
+  }
+}
+
+// Tabs
+.tabs {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: $spacing-6;
+}
+
+.tabs-list {
+  display: flex;
+  gap: $spacing-6;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tabs-item {
+  position: relative;
+  padding: $spacing-4 $spacing-2;
+  font-size: $text-base;
+  font-weight: $font-medium;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color $transition-default;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+
+  &:hover {
+    color: var(--foreground);
+  }
+
+  &.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+}
+
+.tabs-content {
+  padding: $spacing-6 0;
+}
+
+// Dropdown menu
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-2;
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: $z-dropdown;
+  min-width: 200px;
+  margin-top: $spacing-2;
+  padding: $spacing-2 0;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all $transition-default;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &.dropdown-menu-right {
+    left: auto;
+    right: 0;
+  }
+}
+
+.dropdown-item {
+  display: block;
+  padding: $spacing-3 $spacing-4;
+  font-size: $text-base;
+  color: var(--foreground);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transition-default;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: var(--muted);
+  }
+
+  &.active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.dropdown-divider {
+  height: 1px;
+  margin: $spacing-2 0;
+  background-color: var(--border);
+}
+
+.dropdown-header {
+  padding: $spacing-2 $spacing-4;
+  font-size: $text-sm;
+  font-weight: $font-semibold;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// Tooltip
+.tooltip {
+  position: absolute;
+  z-index: $z-tooltip;
+  padding: $spacing-2 $spacing-3;
+  font-size: $text-sm;
+  color: var(--primary-foreground);
+  background-color: var(--foreground);
+  border-radius: $radius-none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all $transition-default;
+  pointer-events: none;
+  white-space: nowrap;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}

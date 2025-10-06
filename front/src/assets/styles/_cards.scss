@@ -1,0 +1,432 @@
+// ============================================
+// Cards & Layout Components
+// ============================================
+
+@import 'tokens';
+
+// Base card
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  box-shadow: var(--shadow-sm);
+  transition: all $transition-default;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+// Card padding variants
+.card-body {
+  padding: $spacing-6;
+}
+
+.card-body-sm {
+  padding: $spacing-4;
+}
+
+.card-body-lg {
+  padding: $spacing-8;
+}
+
+// Card header
+.card-header {
+  padding: $spacing-6;
+  border-bottom: 1px solid var(--border);
+  font-weight: $font-semibold;
+  font-size: $text-lg;
+  color: var(--foreground);
+}
+
+// Card footer
+.card-footer {
+  padding: $spacing-6;
+  border-top: 1px solid var(--border);
+  background-color: var(--muted);
+}
+
+// Card title
+.card-title {
+  font-size: $text-xl;
+  font-weight: $font-semibold;
+  color: var(--foreground);
+  margin-bottom: $spacing-2;
+}
+
+// Card description
+.card-description {
+  font-size: $text-sm;
+  color: var(--muted-foreground);
+  margin-bottom: $spacing-4;
+}
+
+// Metric card (for dashboard stats)
+.metric-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  padding: $spacing-6;
+  box-shadow: var(--shadow-sm);
+
+  .metric-label {
+    font-size: $text-sm;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: $spacing-2;
+  }
+
+  .metric-value {
+    font-size: $text-4xl;
+    font-weight: $font-bold;
+    color: var(--foreground);
+    margin-bottom: $spacing-2;
+  }
+
+  .metric-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-1;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+
+    &.trend-positive {
+      color: var(--secondary);
+    }
+
+    &.trend-negative {
+      color: var(--destructive);
+    }
+
+    &.trend-neutral {
+      color: var(--muted-foreground);
+    }
+  }
+
+  .metric-subtitle {
+    font-size: $text-sm;
+    color: var(--muted-foreground);
+    margin-top: $spacing-2;
+  }
+}
+
+// Chart card
+.chart-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  box-shadow: var(--shadow-sm);
+
+  .chart-header {
+    padding: $spacing-6;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .chart-title {
+      font-size: $text-lg;
+      font-weight: $font-semibold;
+      color: var(--foreground);
+    }
+
+    .chart-actions {
+      display: flex;
+      gap: $spacing-2;
+    }
+  }
+
+  .chart-body {
+    padding: $spacing-6;
+  }
+}
+
+// Tag/Badge
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-1 $spacing-3;
+  font-size: $text-xs;
+  font-weight: $font-medium;
+  text-transform: lowercase;
+  border-radius: $radius-none;
+  white-space: nowrap;
+}
+
+.tag-default {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.tag-primary {
+  background-color: var(--muted);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.tag-secondary {
+  background-color: var(--muted);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+}
+
+.tag-accent {
+  background-color: var(--muted);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.tag-destructive {
+  background-color: var(--muted);
+  color: var(--destructive);
+  border: 1px solid var(--destructive);
+}
+
+.tag-success {
+  background-color: var(--muted);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+}
+
+.tag-warning {
+  background-color: var(--muted);
+  color: var(--destructive);
+  border: 1px solid var(--destructive);
+}
+
+// Badge (for counts)
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 $spacing-2;
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  border-radius: $radius-none;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+// Alert/Banner
+.alert {
+  padding: $spacing-4 $spacing-6;
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  margin-bottom: $spacing-4;
+  display: flex;
+  align-items: start;
+  gap: $spacing-3;
+
+  .alert-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .alert-content {
+    flex: 1;
+
+    .alert-title {
+      font-weight: $font-semibold;
+      margin-bottom: $spacing-2;
+    }
+
+    .alert-description {
+      font-size: $text-sm;
+      color: var(--muted-foreground);
+    }
+  }
+}
+
+.alert-info {
+  background-color: var(--muted);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.alert-success {
+  background-color: var(--muted);
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.alert-warning {
+  background-color: var(--muted);
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+
+.alert-error {
+  background-color: var(--muted);
+  border-color: var(--destructive);
+  color: var(--destructive);
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-12;
+  text-align: center;
+
+  .empty-icon {
+    width: 64px;
+    height: 64px;
+    color: var(--muted-foreground);
+    margin-bottom: $spacing-4;
+  }
+
+  .empty-title {
+    font-size: $text-xl;
+    font-weight: $font-semibold;
+    color: var(--foreground);
+    margin-bottom: $spacing-2;
+  }
+
+  .empty-description {
+    font-size: $text-base;
+    color: var(--muted-foreground);
+    margin-bottom: $spacing-6;
+    max-width: 400px;
+  }
+}
+
+// Avatar
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--muted);
+  color: var(--foreground);
+  font-weight: $font-medium;
+  border-radius: $radius-none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: $text-sm;
+}
+
+.avatar-md {
+  width: 40px;
+  height: 40px;
+  font-size: $text-base;
+}
+
+.avatar-lg {
+  width: 56px;
+  height: 56px;
+  font-size: $text-xl;
+}
+
+.avatar-xl {
+  width: 80px;
+  height: 80px;
+  font-size: $text-3xl;
+}
+
+// Divider
+.divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: $spacing-6 0;
+}
+
+.divider-vertical {
+  width: 1px;
+  height: 100%;
+  background-color: var(--border);
+  margin: 0 $spacing-4;
+}
+
+// Container
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-4;
+  padding-right: $spacing-4;
+
+  @media (min-width: $breakpoint-sm) {
+    max-width: 640px;
+  }
+
+  @media (min-width: $breakpoint-md) {
+    max-width: 768px;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    max-width: 1024px;
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    max-width: 1280px;
+  }
+
+  @media (min-width: $breakpoint-2xl) {
+    max-width: 1536px;
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  padding-left: $spacing-4;
+  padding-right: $spacing-4;
+}
+
+// Grid system
+.grid {
+  display: grid;
+  gap: $spacing-6;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+// Responsive grid
+@media (max-width: $breakpoint-md) {
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg) {
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: $breakpoint-lg) and (max-width: $breakpoint-xl) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

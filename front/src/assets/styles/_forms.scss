@@ -1,0 +1,451 @@
+// ============================================
+// Form Controls
+// ============================================
+
+@import 'tokens';
+
+// Form group container
+.form-group {
+  margin-bottom: $spacing-6;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Label
+.form-label {
+  display: block;
+  font-family: $font-sans;
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: var(--foreground);
+  margin-bottom: $spacing-2;
+
+  &.required::after {
+    content: ' *';
+    color: var(--destructive);
+  }
+}
+
+// Helper text
+.form-helper {
+  display: block;
+  font-size: $text-sm;
+  color: var(--muted-foreground);
+  margin-top: $spacing-2;
+}
+
+// Error message
+.form-error {
+  display: block;
+  font-size: $text-sm;
+  color: var(--destructive);
+  margin-top: $spacing-2;
+}
+
+// Input base styles
+.input {
+  display: block;
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  font-family: $font-sans;
+  font-size: $text-base;
+  line-height: 1.5;
+  color: var(--foreground);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  transition: all $transition-default;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    background-color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.input-error {
+    border-color: var(--destructive);
+
+    &:focus {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+    }
+  }
+}
+
+// Input sizes
+.input-sm {
+  padding: $spacing-2 $spacing-3;
+  font-size: $text-sm;
+  height: 36px;
+}
+
+.input-md {
+  padding: $spacing-3 $spacing-4;
+  font-size: $text-base;
+  height: 44px;
+}
+
+.input-lg {
+  padding: $spacing-4 $spacing-5;
+  font-size: $text-lg;
+  height: 52px;
+}
+
+// Textarea
+.textarea {
+  display: block;
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  font-family: $font-sans;
+  font-size: $text-base;
+  line-height: 1.5;
+  color: var(--foreground);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  resize: vertical;
+  min-height: 100px;
+  transition: all $transition-default;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    background-color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.textarea-error {
+    border-color: var(--destructive);
+
+    &:focus {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+    }
+  }
+}
+
+// Select
+.select {
+  display: block;
+  width: 100%;
+  padding: $spacing-3 $spacing-4;
+  padding-right: $spacing-10;
+  font-family: $font-sans;
+  font-size: $text-base;
+  line-height: 1.5;
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $spacing-4 center;
+  background-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: $radius-none;
+  appearance: none;
+  cursor: pointer;
+  transition: all $transition-default;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+  }
+
+  &:disabled {
+    background-color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.select-error {
+    border-color: var(--destructive);
+
+    &:focus {
+      border-color: var(--destructive);
+      box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+    }
+  }
+}
+
+// Checkbox
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: $radius-none;
+    background-color: var(--background);
+    cursor: pointer;
+    transition: all $transition-default;
+    position: relative;
+    flex-shrink: 0;
+
+    &:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 2px;
+        width: 6px;
+        height: 10px;
+        border: solid var(--primary-foreground);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  label {
+    margin-left: $spacing-2;
+    font-size: $text-base;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+}
+
+// Radio button
+.radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="radio"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--background);
+    cursor: pointer;
+    transition: all $transition-default;
+    position: relative;
+    flex-shrink: 0;
+
+    &:checked {
+      border-color: var(--primary);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--primary);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  label {
+    margin-left: $spacing-2;
+    font-size: $text-base;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+}
+
+// Switch/Toggle
+.switch {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  input[type="checkbox"] {
+    appearance: none;
+    width: 44px;
+    height: 24px;
+    background-color: var(--muted);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all $transition-default;
+    position: relative;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--background);
+      border-radius: 50%;
+      transition: all $transition-default;
+    }
+
+    &:checked {
+      background-color: var(--primary);
+
+      &::after {
+        left: 22px;
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  label {
+    margin-left: $spacing-3;
+    font-size: $text-base;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+}
+
+// File input
+.file-input {
+  display: block;
+  width: 100%;
+
+  input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: $spacing-3 $spacing-4;
+    font-family: $font-sans;
+    font-size: $text-base;
+    color: var(--foreground);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: $radius-none;
+    cursor: pointer;
+    transition: all $transition-default;
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    &::file-selector-button {
+      padding: $spacing-2 $spacing-4;
+      margin-right: $spacing-3;
+      background-color: var(--muted);
+      color: var(--foreground);
+      border: none;
+      border-radius: $radius-none;
+      cursor: pointer;
+      transition: all $transition-default;
+
+      &:hover {
+        background-color: var(--border);
+      }
+    }
+  }
+}
+
+// Input group (for icons, buttons, etc.)
+.input-group {
+  display: flex;
+  align-items: stretch;
+
+  .input {
+    flex: 1;
+    border-radius: 0;
+  }
+
+  .input-group-prepend,
+  .input-group-append {
+    display: flex;
+    align-items: center;
+    padding: $spacing-3 $spacing-4;
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  .input-group-prepend {
+    border-right: none;
+  }
+
+  .input-group-append {
+    border-left: none;
+  }
+}
+
+// Form grid layouts
+.form-grid {
+  display: grid;
+  gap: $spacing-6;
+
+  &.form-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &.form-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+
+    @media (max-width: $breakpoint-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: $breakpoint-md) {
+      grid-template-columns: 1fr;
+    }
+  }
+}

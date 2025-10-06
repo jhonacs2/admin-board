@@ -1,38 +1,10 @@
-// Animations and Transitions
-// Based on design-system-profile.json
+// ============================================
+// Animations & Transitions
+// ============================================
 
-// Respect prefers-reduced-motion
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+@import 'tokens';
 
-// Transition Classes
-.transition-fast {
-  transition: all var(--transition-fast);
-}
-
-.transition {
-  transition: all var(--transition-default);
-}
-
-.transition-slow {
-  transition: all var(--transition-slow);
-}
-
-.transition-colors {
-  transition: color var(--transition-default), background-color var(--transition-default), border-color var(--transition-default);
-}
-
-// Keyframe Animations
-
-// Fade In
+// Fade animations
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -42,11 +14,6 @@
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 200ms ease-in-out;
-}
-
-// Fade Out
 @keyframes fadeOut {
   from {
     opacity: 1;
@@ -56,11 +23,15 @@
   }
 }
 
-.animate-fade-out {
-  animation: fadeOut 200ms ease-in-out;
+.fade-in {
+  animation: fadeIn $transition-default;
 }
 
-// Slide Down
+.fade-out {
+  animation: fadeOut $transition-default;
+}
+
+// Slide animations
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -72,11 +43,6 @@
   }
 }
 
-.animate-slide-down {
-  animation: slideDown 150ms ease-in-out;
-}
-
-// Slide Up
 @keyframes slideUp {
   from {
     opacity: 0;
@@ -88,11 +54,45 @@
   }
 }
 
-.animate-slide-up {
-  animation: slideUp 150ms ease-in-out;
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-// Scale In
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-down {
+  animation: slideDown $transition-default;
+}
+
+.slide-up {
+  animation: slideUp $transition-default;
+}
+
+.slide-left {
+  animation: slideLeft $transition-default;
+}
+
+.slide-right {
+  animation: slideRight $transition-default;
+}
+
+// Scale animations
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -104,11 +104,26 @@
   }
 }
 
-.animate-scale-in {
-  animation: scaleIn 200ms ease-in-out;
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 }
 
-// Spin (for loading spinners)
+.scale-in {
+  animation: scaleIn $transition-slow;
+}
+
+.scale-out {
+  animation: scaleOut $transition-slow;
+}
+
+// Spin animation (for loading)
 @keyframes spin {
   from {
     transform: rotate(0deg);
@@ -118,11 +133,11 @@
   }
 }
 
-.animate-spin {
+.spin {
   animation: spin 1s linear infinite;
 }
 
-// Pulse (for loading states)
+// Pulse animation
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
@@ -132,60 +147,11 @@
   }
 }
 
-.animate-pulse {
+.pulse {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-// Shimmer (for skeleton loaders)
-@keyframes shimmer {
-  from {
-    background-position: -1000px 0;
-  }
-  to {
-    background-position: 1000px 0;
-  }
-}
-
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    var(--muted) 0%,
-    var(--card) 50%,
-    var(--muted) 100%
-  );
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite;
-}
-
-// Slide In from Right
-@keyframes slideInRight {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 300ms ease-in-out;
-}
-
-// Slide In from Left
-@keyframes slideInLeft {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 300ms ease-in-out;
-}
-
-// Bounce (for notifications)
+// Bounce animation
 @keyframes bounce {
   0%, 100% {
     transform: translateY(0);
@@ -195,6 +161,295 @@
   }
 }
 
-.animate-bounce {
-  animation: bounce 500ms ease-in-out;
+.bounce {
+  animation: bounce 1s infinite;
+}
+
+// Shake animation (for errors)
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-5px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+// Shimmer effect (for skeleton loaders)
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    to right,
+    var(--muted) 0%,
+    var(--border) 50%,
+    var(--muted) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+// Skeleton loader
+.skeleton {
+  background-color: var(--muted);
+  border-radius: $radius-none;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  &.skeleton-text {
+    height: 1rem;
+    margin-bottom: $spacing-2;
+  }
+
+  &.skeleton-title {
+    height: 2rem;
+    margin-bottom: $spacing-3;
+  }
+
+  &.skeleton-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  &.skeleton-button {
+    height: 44px;
+    width: 120px;
+  }
+
+  &.skeleton-card {
+    height: 200px;
+    width: 100%;
+  }
+}
+
+// Progress bar animation
+@keyframes progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.progress-bar-indeterminate {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--muted);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary);
+    animation: progress 1.5s infinite;
+  }
+}
+
+// Transition utilities
+.transition-none {
+  transition: none !important;
+}
+
+.transition-all {
+  transition: all $transition-default !important;
+}
+
+.transition-colors {
+  transition: color $transition-default, background-color $transition-default, border-color $transition-default !important;
+}
+
+.transition-opacity {
+  transition: opacity $transition-default !important;
+}
+
+.transition-transform {
+  transition: transform $transition-default !important;
+}
+
+// Duration utilities
+.duration-fast {
+  transition-duration: $transition-fast !important;
+}
+
+.duration-default {
+  transition-duration: $transition-default !important;
+}
+
+.duration-slow {
+  transition-duration: $transition-slow !important;
+}
+
+// Transform utilities
+.translate-x-0 {
+  transform: translateX(0) !important;
+}
+
+.translate-y-0 {
+  transform: translateY(0) !important;
+}
+
+.scale-100 {
+  transform: scale(1) !important;
+}
+
+.scale-95 {
+  transform: scale(0.95) !important;
+}
+
+.rotate-0 {
+  transform: rotate(0deg) !important;
+}
+
+.rotate-90 {
+  transform: rotate(90deg) !important;
+}
+
+.rotate-180 {
+  transform: rotate(180deg) !important;
+}
+
+// Hover transforms
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .spin,
+  .pulse,
+  .bounce,
+  .shimmer,
+  .skeleton::after,
+  .progress-bar-indeterminate::after {
+    animation: none !important;
+  }
+}
+
+// Loading spinner component
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--muted);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+
+  &.spinner-sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+
+  &.spinner-lg {
+    width: 32px;
+    height: 32px;
+    border-width: 3px;
+  }
+}
+
+// Toast notification animations
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.toast-slide-in {
+  animation: toastSlideIn $transition-slow;
+}
+
+.toast-slide-out {
+  animation: toastSlideOut $transition-slow;
+}
+
+// Modal/Dialog animations
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalContentIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-backdrop-in {
+  animation: modalBackdropIn $transition-slow;
+}
+
+.modal-content-in {
+  animation: modalContentIn $transition-slow;
 }
