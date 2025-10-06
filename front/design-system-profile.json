@@ -1,0 +1,613 @@
+{
+  "designSystem": {
+    "name": "Modern Dashboard Design System",
+    "version": "1.0.0",
+    "description": "A dark-mode-first design system with vibrant accents, squared corners, and data-rich interfaces",
+    
+    "designPrinciples": {
+      "visual": [
+        "Dark mode as primary theme with high contrast",
+        "Zero border radius for sharp, modern aesthetic",
+        "Vibrant color accents (coral/red primary, green secondary, purple accent)",
+        "Subtle shadows for depth and hierarchy",
+        "Data-dense layouts with clear visual hierarchy"
+      ],
+      "interaction": [
+        "Clear hover states and interactive feedback",
+        "Tag-based organization and filtering",
+        "Multi-panel layouts for complex workflows",
+        "Inline editing and form controls"
+      ]
+    },
+
+    "colorSystem": {
+      "format": "OKLCH",
+      "strategy": "Semantic color roles with light/dark theme variants",
+      
+      "light": {
+        "background": "oklch(0.8452 0 0)",
+        "foreground": "oklch(0.2393 0 0)",
+        "primary": "oklch(0.5016 0.1887 27.4816)",
+        "primaryForeground": "oklch(1.0000 0 0)",
+        "secondary": "oklch(0.4955 0.0896 126.1858)",
+        "secondaryForeground": "oklch(1.0000 0 0)",
+        "accent": "oklch(0.5880 0.0993 245.7394)",
+        "accentForeground": "oklch(1.0000 0 0)",
+        "destructive": "oklch(0.7076 0.1975 46.4558)",
+        "destructiveForeground": "oklch(0 0 0)",
+        "muted": "oklch(0.7826 0 0)",
+        "mutedForeground": "oklch(0.4091 0 0)",
+        "card": "oklch(0.7572 0 0)",
+        "border": "oklch(0.4313 0 0)"
+      },
+      
+      "dark": {
+        "background": "oklch(0.2178 0 0)",
+        "foreground": "oklch(0.9067 0 0)",
+        "primary": "oklch(0.6083 0.2090 27.0276)",
+        "primaryForeground": "oklch(1.0000 0 0)",
+        "secondary": "oklch(0.6423 0.1467 133.0145)",
+        "secondaryForeground": "oklch(0 0 0)",
+        "accent": "oklch(0.7482 0.1235 244.7492)",
+        "accentForeground": "oklch(0 0 0)",
+        "destructive": "oklch(0.7839 0.1719 68.0943)",
+        "destructiveForeground": "oklch(0 0 0)",
+        "muted": "oklch(0.2645 0 0)",
+        "mutedForeground": "oklch(0.7058 0 0)",
+        "card": "oklch(0.2850 0 0)",
+        "border": "oklch(0.4091 0 0)"
+      },
+
+      "semanticUsage": {
+        "primary": "Main CTAs, active states, brand elements, primary charts",
+        "secondary": "Success states, positive metrics, secondary actions",
+        "accent": "Special highlights, tertiary actions, info states",
+        "destructive": "Warnings, negative metrics, error states",
+        "muted": "Backgrounds, disabled states, subtle UI elements"
+      }
+    },
+
+    "typography": {
+      "fontFamilies": {
+        "sans": "\"Oxanium\", sans-serif",
+        "mono": "\"Source Code Pro\", monospace",
+        "serif": "ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif"
+      },
+      
+      "usage": {
+        "sans": "Primary interface font - headings, body, UI elements",
+        "mono": "Code, data values, technical information",
+        "serif": "Long-form content, documentation"
+      },
+      
+      "scale": {
+        "xs": "0.75rem",
+        "sm": "0.875rem",
+        "base": "1rem",
+        "lg": "1.125rem",
+        "xl": "1.25rem",
+        "2xl": "1.5rem",
+        "3xl": "1.875rem",
+        "4xl": "2.25rem",
+        "5xl": "3rem"
+      },
+      
+      "weights": {
+        "normal": "400",
+        "medium": "500",
+        "semibold": "600",
+        "bold": "700"
+      }
+    },
+
+    "spacing": {
+      "base": "0.25rem",
+      "scale": {
+        "0": "0",
+        "1": "0.25rem",
+        "2": "0.5rem",
+        "3": "0.75rem",
+        "4": "1rem",
+        "5": "1.25rem",
+        "6": "1.5rem",
+        "8": "2rem",
+        "10": "2.5rem",
+        "12": "3rem",
+        "16": "4rem",
+        "20": "5rem",
+        "24": "6rem"
+      }
+    },
+
+    "borderRadius": {
+      "none": "0px",
+      "sm": "0px",
+      "md": "0px",
+      "lg": "0px",
+      "xl": "0px",
+      "full": "0px",
+      "note": "This design system uses zero border radius for a sharp, modern aesthetic"
+    },
+
+    "shadows": {
+      "light": {
+        "xs": "0px 2px 4px 0px hsl(0 0% 0% / 0.20)",
+        "sm": "0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 1px 2px -1px hsl(0 0% 0% / 0.40)",
+        "md": "0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 2px 4px -1px hsl(0 0% 0% / 0.40)",
+        "lg": "0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 4px 6px -1px hsl(0 0% 0% / 0.40)",
+        "xl": "0px 2px 4px 0px hsl(0 0% 0% / 0.40), 0px 8px 10px -1px hsl(0 0% 0% / 0.40)"
+      },
+      
+      "dark": {
+        "xs": "0px 2px 5px 0px hsl(0 0% 0% / 0.30)",
+        "sm": "0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 1px 2px -1px hsl(0 0% 0% / 0.60)",
+        "md": "0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 2px 4px -1px hsl(0 0% 0% / 0.60)",
+        "lg": "0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 4px 6px -1px hsl(0 0% 0% / 0.60)",
+        "xl": "0px 2px 5px 0px hsl(0 0% 0% / 0.60), 0px 8px 10px -1px hsl(0 0% 0% / 0.60)"
+      },
+      
+      "usage": "Subtle shadows for cards and elevated elements, stronger shadows in dark mode for better definition"
+    },
+
+    "layoutPatterns": {
+      "sidebar": {
+        "description": "Left-aligned vertical navigation with collapsible sections",
+        "width": "220-280px",
+        "structure": [
+          "Brand/logo at top",
+          "Primary navigation items with icons",
+          "Grouped secondary navigation",
+          "User profile at bottom"
+        ],
+        "styling": {
+          "background": "sidebar color token (slightly darker than main background)",
+          "activeState": "Primary color background with white text",
+          "hoverState": "Subtle background change",
+          "icons": "Left-aligned with text labels"
+        }
+      },
+
+      "mainContent": {
+        "description": "Main content area with flexible grid layouts",
+        "maxWidth": "None (full width utilization)",
+        "padding": "1.5-2rem",
+        "patterns": [
+          "Grid layouts for cards (2-4 columns responsive)",
+          "Full-width charts and tables",
+          "Tab-based content switching",
+          "Multi-panel layouts for complex views"
+        ]
+      },
+
+      "topBar": {
+        "description": "Horizontal navigation and actions bar",
+        "height": "60-70px",
+        "structure": [
+          "Left: Tab navigation or breadcrumbs",
+          "Right: Actions, theme toggle, user menu"
+        ]
+      }
+    },
+
+    "componentPatterns": {
+      "cards": {
+        "description": "Elevated containers for grouped content",
+        "styling": {
+          "background": "card color token (lighter than main background)",
+          "border": "1px solid border color",
+          "borderRadius": "0px",
+          "padding": "1.5-2rem",
+          "shadow": "sm or md"
+        },
+        "variants": [
+          "Metric cards with large numbers and trend indicators",
+          "Chart cards with headers and tabbed content",
+          "Form cards with sections",
+          "List cards with items"
+        ]
+      },
+
+      "buttons": {
+        "primary": {
+          "background": "primary color",
+          "text": "primary-foreground color",
+          "padding": "0.5rem 1.5rem",
+          "hover": "Slightly lighter/darker primary"
+        },
+        "secondary": {
+          "background": "secondary color",
+          "text": "secondary-foreground color"
+        },
+        "ghost": {
+          "background": "transparent",
+          "text": "foreground color",
+          "hover": "muted background"
+        },
+        "destructive": {
+          "background": "destructive color",
+          "text": "destructive-foreground color"
+        },
+        "commonPatterns": [
+          "Icon + text combinations",
+          "Full width for forms",
+          "Icon only for compact spaces",
+          "Loading states with spinners"
+        ]
+      },
+
+      "inputs": {
+        "text": {
+          "background": "input/background color",
+          "border": "1px solid border color",
+          "borderRadius": "0px",
+          "padding": "0.5rem 0.75rem",
+          "focus": "Ring color outline (2-3px)"
+        },
+        "textarea": {
+          "minHeight": "100px",
+          "resize": "vertical"
+        },
+        "select": {
+          "appearance": "Custom dropdown with chevron icon"
+        }
+      },
+
+      "tags": {
+        "description": "Small labeled badges for categorization",
+        "variants": {
+          "default": {
+            "background": "muted color",
+            "text": "muted-foreground"
+          },
+          "primary": {
+            "background": "primary color (reduced opacity)",
+            "text": "primary color"
+          },
+          "success": {
+            "background": "secondary color (reduced opacity)",
+            "text": "secondary color"
+          },
+          "warning": {
+            "background": "destructive color (reduced opacity)",
+            "text": "destructive color"
+          }
+        },
+        "styling": {
+          "padding": "0.25rem 0.75rem",
+          "fontSize": "0.75-0.875rem",
+          "borderRadius": "0px",
+          "textTransform": "lowercase"
+        }
+      },
+
+      "dataVisualizations": {
+        "charts": {
+          "types": ["Area charts", "Line charts", "Bar charts"],
+          "colors": [
+            "chart-1 (primary - coral/red)",
+            "chart-2 (secondary - green)",
+            "chart-3 (accent - purple)",
+            "chart-4 (destructive - yellow/orange)",
+            "chart-5 (neutral)"
+          ],
+          "styling": {
+            "background": "Transparent or card background",
+            "grid": "Subtle muted color lines",
+            "axes": "Muted foreground color",
+            "tooltip": "Card background with border"
+          }
+        },
+        
+        "metrics": {
+          "structure": [
+            "Large number display (2xl-4xl font size)",
+            "Small descriptor label above",
+            "Trend indicator (percentage with arrow icon)",
+            "Optional subtitle/context below"
+          ],
+          "trendIndicators": {
+            "positive": "Green color with up arrow",
+            "negative": "Red color with down arrow",
+            "neutral": "Muted color"
+          }
+        }
+      },
+
+      "tables": {
+        "structure": {
+          "header": "Muted background with semibold text",
+          "rows": "Alternating subtle background or borders",
+          "cells": "Padding 0.75-1rem"
+        },
+        "features": [
+          "Sortable columns with icons",
+          "Selectable rows with checkboxes",
+          "Inline actions (icons or dropdowns)",
+          "Pagination at bottom",
+          "Row hover states"
+        ]
+      },
+
+      "forms": {
+        "layout": [
+          "Vertical stacking as default",
+          "Grid layouts for multi-column (2-3 columns)",
+          "Clear label-input associations",
+          "Helper text below inputs",
+          "Error messages in destructive color"
+        ],
+        "fieldGroups": [
+          "Labels above inputs (0.5rem gap)",
+          "Optional asterisk for required fields",
+          "Description text in muted color"
+        ]
+      },
+
+      "navigation": {
+        "tabs": {
+          "style": "Underline or background active state",
+          "activeIndicator": "Primary color underline or background",
+          "spacing": "1-1.5rem between tabs",
+          "alignment": "Left-aligned typically"
+        },
+        
+        "breadcrumbs": {
+          "separator": "Slash or chevron icon",
+          "activeColor": "Foreground color",
+          "inactiveColor": "Muted foreground color"
+        }
+      },
+
+      "dialogs": {
+        "structure": [
+          "Overlay with reduced opacity background",
+          "Centered modal with card styling",
+          "Header with title and close button",
+          "Content area with padding",
+          "Footer with actions (right-aligned)"
+        ],
+        "sizing": {
+          "small": "400-500px",
+          "medium": "600-800px",
+          "large": "900-1200px"
+        }
+      },
+
+      "lists": {
+        "inbox": {
+          "structure": [
+            "Sender/subject in primary text",
+            "Preview text in muted color",
+            "Metadata (time, tags) right-aligned",
+            "Unread indicator (bold text or dot)"
+          ],
+          "itemHeight": "80-100px",
+          "hoverState": "Subtle background change"
+        },
+        
+        "settings": {
+          "structure": [
+            "Icon or avatar left",
+            "Primary text (name/title)",
+            "Secondary text (email/description)",
+            "Action controls right"
+          ]
+        }
+      },
+
+      "toggles": {
+        "switch": {
+          "width": "44px",
+          "height": "24px",
+          "activeColor": "primary color",
+          "inactiveColor": "muted color",
+          "knobSize": "20px"
+        },
+        
+        "checkbox": {
+          "size": "20px",
+          "borderRadius": "0px (or very small like 2px)",
+          "checkedBackground": "primary color",
+          "checkedIcon": "White checkmark"
+        },
+        
+        "radio": {
+          "size": "20px",
+          "borderRadius": "50% (circular)",
+          "selectedIndicator": "Filled circle in primary color"
+        }
+      },
+
+      "calendars": {
+        "structure": [
+          "Month/year header with navigation",
+          "Day labels row",
+          "Grid of date cells (7 columns)",
+          "Multi-select or range selection support"
+        ],
+        "styling": {
+          "selectedDate": "Primary color background",
+          "today": "Border or outline",
+          "otherMonth": "Muted color",
+          "weekend": "Optional different styling"
+        }
+      }
+    },
+
+    "interactionPatterns": {
+      "hoverStates": {
+        "cards": "Subtle shadow increase or border color change",
+        "buttons": "Background color slightly lighter/darker",
+        "listItems": "Background color change to muted",
+        "links": "Underline or color change to primary"
+      },
+      
+      "activeStates": {
+        "navigation": "Primary color background with white text",
+        "tabs": "Primary color indicator (underline or background)",
+        "buttons": "Pressed appearance with shadow reduction"
+      },
+      
+      "focusStates": {
+        "inputs": "Ring color outline (2-3px offset)",
+        "buttons": "Ring color outline",
+        "links": "Ring color outline or underline"
+      },
+      
+      "loadingStates": {
+        "buttons": "Spinner icon with disabled appearance",
+        "content": "Skeleton loaders or shimmer effects",
+        "charts": "Progressive loading or placeholder"
+      },
+      
+      "errorStates": {
+        "inputs": "Destructive color border and helper text",
+        "forms": "Error summary at top or inline messages",
+        "toasts": "Destructive color background notification"
+      }
+    },
+
+    "responsivePatterns": {
+      "breakpoints": {
+        "sm": "640px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px",
+        "2xl": "1536px"
+      },
+      
+      "sidebarBehavior": [
+        "Desktop: Always visible (220-280px)",
+        "Tablet: Collapsible with hamburger menu",
+        "Mobile: Overlay drawer from left"
+      ],
+      
+      "gridAdaptation": [
+        "4 columns on xl screens",
+        "3 columns on lg screens",
+        "2 columns on md screens",
+        "1 column on sm screens"
+      ],
+      
+      "tableBehavior": [
+        "Full table on desktop",
+        "Horizontal scroll on tablet",
+        "Card layout on mobile"
+      ]
+    },
+
+    "accessibilityGuidelines": {
+      "contrast": [
+        "WCAG AA minimum for all text (4.5:1 for normal, 3:1 for large)",
+        "Strong contrast in dark mode with white/near-white text",
+        "Muted colors checked for sufficient contrast"
+      ],
+      
+      "focusIndicators": [
+        "Visible focus rings on all interactive elements",
+        "Ring color with sufficient contrast",
+        "Never remove focus outlines"
+      ],
+      
+      "semanticHTML": [
+        "Proper heading hierarchy (h1-h6)",
+        "Semantic form elements with labels",
+        "ARIA labels for icon-only buttons",
+        "Proper table structure with headers"
+      ],
+      
+      "keyboardNavigation": [
+        "All interactive elements keyboard accessible",
+        "Tab order follows logical flow",
+        "Escape to close modals/dropdowns",
+        "Arrow keys for navigation in lists/menus"
+      ]
+    },
+
+    "animationGuidelines": {
+      "transitions": {
+        "default": "150ms ease-in-out",
+        "slow": "300ms ease-in-out",
+        "fast": "100ms ease-in-out"
+      },
+      
+      "commonAnimations": [
+        "Hover states: background/color changes (150ms)",
+        "Modal open: fade in + scale (200ms)",
+        "Dropdown open: slide down + fade (150ms)",
+        "Page transitions: fade (200ms)",
+        "Loading spinners: continuous rotation"
+      ],
+      
+      "principles": [
+        "Respect prefers-reduced-motion",
+        "Subtle and purposeful animations",
+        "No animations longer than 500ms",
+        "Use transform and opacity for performance"
+      ]
+    },
+
+    "iconography": {
+      "library": "Lucide or similar minimal icon set",
+      "sizes": {
+        "xs": "14px",
+        "sm": "16px",
+        "md": "20px",
+        "lg": "24px",
+        "xl": "32px"
+      },
+      "usage": [
+        "Navigation items: 20px icons left of text",
+        "Buttons: 16-20px icons with 0.5rem gap from text",
+        "List items: 16-20px icons for actions",
+        "Inline with text: Match text size or slightly larger"
+      ],
+      "style": "Outline/stroke icons for consistency with sharp aesthetic"
+    },
+
+    "contentPatterns": {
+      "emptyStates": {
+        "structure": [
+          "Icon or illustration (muted color)",
+          "Heading explaining the empty state",
+          "Description or suggestion",
+          "Primary action button"
+        ],
+        "tone": "Helpful and encouraging"
+      },
+      
+      "errorMessages": {
+        "structure": [
+          "Error icon in destructive color",
+          "Clear error message",
+          "Suggestion for resolution",
+          "Action button or link"
+        ],
+        "tone": "Clear and actionable"
+      },
+      
+      "successMessages": {
+        "structure": [
+          "Success icon in secondary color",
+          "Success message",
+          "Optional next steps"
+        ],
+        "tone": "Positive and brief"
+      }
+    },
+
+    "implementationNotes": {
+      "cssFramework": "Tailwind CSS compatible with custom theme",
+      "colorSpace": "OKLCH for perceptually uniform colors",
+      "darkModeStrategy": "CSS class toggle (.dark) with full token overrides",
+      "componentLibrary": "shadcn/ui style components recommended",
+      "stateManagement": "Local component state for UI, global state for data",
+      "performanceConsiderations": [
+        "Lazy load charts and heavy visualizations",
+        "Virtual scrolling for long lists",
+        "Debounce search and filter inputs",
+        "Optimize re-renders in data tables"
+      ]
+    }
+  }
+}
