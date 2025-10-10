@@ -1,0 +1,163 @@
+<div class="user-form-page">
+  <!-- Page Header -->
+  <div class="page-header mb-6">
+    <div class="d-flex justify-between align-center">
+      <div>
+        <h1 class="h2">{{ isEditMode ? 'Editar Usuario' : 'Nuevo Usuario' }}</h1>
+        <nav>
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Usuarios</a></li>
+            <li class="breadcrumb-item active">{{ isEditMode ? 'Editar' : 'Nuevo' }}</li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Información del Usuario</div>
+      <div class="text-sm text-muted">Completa los campos para crear o editar un usuario</div>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid form-grid-2 mb-6">
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name" class="form-label required">Nombre Completo</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              class="input input-md"
+              [class.input-error]="userForm.get('name')?.invalid && userForm.get('name')?.touched"
+              placeholder="Ingresa el nombre completo"
+            >
+            <div class="form-error" *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+              <span *ngIf="userForm.get('name')?.errors?.['required']">El nombre es requerido</span>
+              <span *ngIf="userForm.get('name')?.errors?.['minlength']">Debe tener al menos 2 caracteres</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="form-label required">Email</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="input input-md"
+              [class.input-error]="userForm.get('email')?.invalid && userForm.get('email')?.touched"
+              placeholder="usuario@ejemplo.com"
+            >
+            <div class="form-error" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+              <span *ngIf="userForm.get('email')?.errors?.['required']">El email es requerido</span>
+              <span *ngIf="userForm.get('email')?.errors?.['email']">Ingresa un email válido</span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group" *ngIf="!isEditMode">
+            <label for="password" class="form-label required">Contraseña</label>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              class="input input-md"
+              [class.input-error]="userForm.get('password')?.invalid && userForm.get('password')?.touched"
+              placeholder="Mínimo 6 caracteres"
+            >
+            <div class="form-error" *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+              <span *ngIf="userForm.get('password')?.errors?.['required']">La contraseña es requerida</span>
+              <span *ngIf="userForm.get('password')?.errors?.['minlength']">Debe tener al menos 6 caracteres</span>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone" class="form-label">Teléfono</label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              class="input input-md"
+              placeholder="+52 123 456 7890"
+            >
+          </div>
+
+          <!-- Role -->
+          <div class="form-group">
+            <label for="role" class="form-label required">Rol</label>
+            <select
+              id="role"
+              formControlName="role"
+              class="select"
+            >
+              <option value="user">Usuario</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="form-group">
+            <label for="status" class="form-label required">Estado</label>
+            <select
+              id="status"
+              formControlName="status"
+              class="select"
+            >
+              <option value="active">Activo</option>
+              <option value="inactive">Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group mb-6">
+          <label for="address" class="form-label">Dirección</label>
+          <input
+            id="address"
+            type="text"
+            formControlName="address"
+            class="input input-md"
+            placeholder="Calle, número, colonia, ciudad"
+          >
+        </div>
+
+        <!-- Bio -->
+        <div class="form-group mb-6">
+          <label for="bio" class="form-label">Biografía</label>
+          <textarea
+            id="bio"
+            formControlName="bio"
+            class="textarea"
+            placeholder="Información adicional sobre el usuario..."
+            rows="4"
+          ></textarea>
+          <div class="form-helper">Máximo 500 caracteres</div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="d-flex gap-4 justify-end">
+          <button type="button" class="btn btn-outline btn-md" (click)="cancel()">
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary btn-md"
+            [disabled]="isLoading"
+            [class.btn-loading]="isLoading"
+          >
+            <svg *ngIf="!isLoading" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            {{ isEditMode ? 'Actualizar Usuario' : 'Crear Usuario' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

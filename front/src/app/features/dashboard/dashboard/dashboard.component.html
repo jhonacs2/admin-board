@@ -1,0 +1,312 @@
+<div class="dashboard-layout">
+  <!-- Sidebar Navigation -->
+  <aside class="dashboard-aside">
+    <!-- Aside Header -->
+    <div class="aside-header">
+      <div class="aside-brand">
+        <svg class="brand-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span class="brand-title">Admin Panel</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="aside-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Principal</div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="./dashboard" routerLinkActive="active">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="./users" routerLinkActive="active">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span class="nav-text">Usuarios</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                <line x1="12" y1="22" x2="12" y2="12"></line>
+              </svg>
+              <span class="nav-text">Productos</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span class="nav-text">Categorías</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span class="nav-text">Órdenes</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Configuración</div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"></path>
+              </svg>
+              <span class="nav-text">Configuración</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Aside Footer -->
+    <div class="aside-footer">
+      <div class="user-card">
+        <div class="avatar avatar-md">
+          <span>AD</span>
+        </div>
+        <div class="user-info">
+          <div class="user-name">Admin User</div>
+          <div class="user-role">Administrador</div>
+        </div>
+        <button class="btn btn-ghost btn-icon btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="dashboard-main">
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div class="header-content">
+        <div class="header-left">
+          <button class="btn btn-ghost btn-icon btn-md mobile-menu-toggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="header-title">Dashboard</h1>
+            <nav>
+              <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item active">Dashboard</li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="header-search">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" class="input input-sm" placeholder="Buscar...">
+          </div>
+          <button class="btn btn-ghost btn-icon btn-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="badge">3</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area - Router Outlet will go here -->
+    <div class="dashboard-content">
+      <!-- This is where different routes will be loaded -->
+      <router-outlet></router-outlet>
+
+      <!-- Default Dashboard Content (when on /dashboard route) -->
+      <div class="dashboard-home">
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-4 mb-6">
+          <div *ngFor="let metric of metrics" class="metric-card">
+            <div class="metric-label">{{ metric.label }}</div>
+            <div class="metric-value">{{ metric.value }}</div>
+            <div class="metric-trend" [ngClass]="'trend-' + metric.trendType">
+              <svg *ngIf="metric.trendType === 'positive'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+              <svg *ngIf="metric.trendType === 'negative'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span>{{ metric.trend }}</span>
+            </div>
+            <div class="metric-subtitle">{{ metric.subtitle }}</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-2 mb-6">
+          <!-- Sales Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Ventas Mensuales</div>
+                <p class="text-sm text-muted">Últimos 6 meses</p>
+              </div>
+              <div class="chart-actions">
+                <button class="btn btn-ghost btn-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="19" cy="12" r="1"></circle>
+                    <circle cx="5" cy="12" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="chart-placeholder">
+                <svg width="100%" height="300" viewBox="0 0 600 300">
+                  <rect x="50" y="200" width="60" height="80" fill="var(--primary)" opacity="0.8"></rect>
+                  <rect x="130" y="150" width="60" height="130" fill="var(--primary)" opacity="0.8"></rect>
+                  <rect x="210" y="100" width="60" height="180" fill="var(--primary)" opacity="0.8"></rect>
+                  <rect x="290" y="120" width="60" height="160" fill="var(--primary)" opacity="0.8"></rect>
+                  <rect x="370" y="80" width="60" height="200" fill="var(--primary)" opacity="0.8"></rect>
+                  <rect x="450" y="50" width="60" height="230" fill="var(--primary)" opacity="0.8"></rect>
+                  <line x1="40" y1="280" x2="520" y2="280" stroke="var(--border)" stroke-width="1"></line>
+                  <line x1="40" y1="210" x2="520" y2="210" stroke="var(--border)" stroke-width="1" opacity="0.3"></line>
+                  <line x1="40" y1="140" x2="520" y2="140" stroke="var(--border)" stroke-width="1" opacity="0.3"></line>
+                  <line x1="40" y1="70" x2="520" y2="70" stroke="var(--border)" stroke-width="1" opacity="0.3"></line>
+                  <text x="80" y="295" fill="var(--muted-foreground)" font-size="12">Ene</text>
+                  <text x="160" y="295" fill="var(--muted-foreground)" font-size="12">Feb</text>
+                  <text x="240" y="295" fill="var(--muted-foreground)" font-size="12">Mar</text>
+                  <text x="320" y="295" fill="var(--muted-foreground)" font-size="12">Abr</text>
+                  <text x="400" y="295" fill="var(--muted-foreground)" font-size="12">May</text>
+                  <text x="480" y="295" fill="var(--muted-foreground)" font-size="12">Jun</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Distribution -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Distribución por Categoría</div>
+                <p class="text-sm text-muted">Productos vendidos</p>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="category-stats">
+                <div class="category-item">
+                  <div class="d-flex align-center gap-3">
+                    <div class="category-indicator" style="background-color: var(--primary)"></div>
+                    <div class="flex-1">
+                      <div class="font-medium">Electrónica</div>
+                      <div class="text-sm text-muted">45% del total</div>
+                    </div>
+                  </div>
+                  <div class="category-value">$32,456</div>
+                </div>
+                <div class="category-item">
+                  <div class="d-flex align-center gap-3">
+                    <div class="category-indicator" style="background-color: var(--secondary)"></div>
+                    <div class="flex-1">
+                      <div class="font-medium">Accesorios</div>
+                      <div class="text-sm text-muted">30% del total</div>
+                    </div>
+                  </div>
+                  <div class="category-value">$21,637</div>
+                </div>
+                <div class="category-item">
+                  <div class="d-flex align-center gap-3">
+                    <div class="category-indicator" style="background-color: var(--accent)"></div>
+                    <div class="flex-1">
+                      <div class="font-medium">Periféricos</div>
+                      <div class="text-sm text-muted">15% del total</div>
+                    </div>
+                  </div>
+                  <div class="category-value">$10,819</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="card mb-6">
+          <div class="card-header d-flex justify-between align-center">
+            <div>
+              <div class="card-title">Órdenes Recientes</div>
+              <div class="text-sm text-muted">Últimas 5 órdenes</div>
+            </div>
+            <a href="#" class="btn btn-ghost btn-sm">Ver todas</a>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let order of recentOrders">
+                    <td><span class="font-mono font-medium">{{ order.id }}</span></td>
+                    <td>
+                      <div class="d-flex align-center gap-2">
+                        <div class="avatar avatar-sm">
+                          <span>{{ order.customer.charAt(0) }}</span>
+                        </div>
+                        <div>
+                          <div class="font-medium">{{ order.customer }}</div>
+                          <div class="text-xs text-muted">{{ order.product }}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="font-semibold">{{ order.amount }}</span></td>
+                    <td><span class="tag" [ngClass]="getStatusClass(order.status)">{{ getStatusLabel(order.status) }}</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

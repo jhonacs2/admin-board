@@ -1,0 +1,27 @@
+<div class="categories-page">
+  <div class="page-header mb-6">
+    <div class="d-flex justify-between align-center">
+      <div>
+        <h1 class="h2">Categorías</h1>
+        <p class="text-muted">Organiza los productos en categorías</p>
+      </div>
+      <button class="btn btn-accent btn-md">Nueva Categoría</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3">
+    <div *ngFor="let category of categories" class="card">
+      <div class="card-body">
+        <div class="d-flex justify-between align-start mb-4">
+          <h3 class="h4">{{ category.name }}</h3>
+          <span class="tag tag-secondary">{{ category.products }} productos</span>
+        </div>
+        <p class="text-muted mb-4">{{ category.description }}</p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline btn-sm flex-1">Editar</button>
+          <button class="btn btn-ghost btn-sm flex-1">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

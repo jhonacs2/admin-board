@@ -1,0 +1,42 @@
+<div class="orders-page">
+  <div class="page-header mb-6">
+    <h1 class="h2">Órdenes</h1>
+    <p class="text-muted">Gestiona las órdenes de compra</p>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let order of orders">
+              <td><span class="font-mono font-semibold">{{ order.id }}</span></td>
+              <td>{{ order.customer }}</td>
+              <td>{{ order.items }} items</td>
+              <td><strong>\${{ order.total }}</strong></td>
+              <td><span class="tag" [ngClass]="getStatusClass(order.status)">{{ getStatusLabel(order.status) }}</span></td>
+              <td class="text-muted">{{ order.date }}</td>
+              <td>
+                <div class="table-actions">
+                  <button class="btn btn-ghost btn-icon btn-sm">Ver</button>
+                  <button class="btn btn-ghost btn-icon btn-sm">Editar</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

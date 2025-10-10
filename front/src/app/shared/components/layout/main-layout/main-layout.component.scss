@@ -1,0 +1,32 @@
+@import '../../../../../assets/styles/tokens';
+
+.main-layout {
+  min-height: 100vh;
+  background-color: var(--background);
+}
+
+.main-content {
+  margin-left: $sidebar-width;
+  margin-top: $topbar-height;
+  min-height: calc(100vh - #{$topbar-height});
+  transition: margin-left $transition-slow;
+
+  .sidebar.collapsed ~ & {
+    margin-left: $sidebar-width-collapsed;
+  }
+}
+
+.content-wrapper {
+  padding: $spacing-6;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-4;
+  }
+}
+
+// Responsive
+@media (max-width: $breakpoint-md) {
+  .main-content {
+    margin-left: 0;
+  }
+}

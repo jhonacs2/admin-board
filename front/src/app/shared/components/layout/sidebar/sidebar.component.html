@@ -1,0 +1,111 @@
+<aside class="sidebar" [class.collapsed]="isCollapsed">
+  <!-- Logo / Brand -->
+  <div class="sidebar-header">
+    <div class="brand">
+      <svg class="brand-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span class="brand-text" *ngIf="!isCollapsed">Admin Panel</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-label" *ngIf="!isCollapsed">Principal</div>
+      <ul class="nav-list">
+        <li *ngFor="let item of menuItems" class="nav-item">
+          <a
+            *ngIf="!item.children"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            class="nav-link"
+          >
+            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <!-- Iconos simplificados usando SVG paths básicos -->
+              <rect *ngIf="item.icon === 'layout-dashboard'" x="3" y="3" width="7" height="7"></rect>
+              <rect *ngIf="item.icon === 'layout-dashboard'" x="14" y="3" width="7" height="7"></rect>
+              <rect *ngIf="item.icon === 'layout-dashboard'" x="14" y="14" width="7" height="7"></rect>
+              <rect *ngIf="item.icon === 'layout-dashboard'" x="3" y="14" width="7" height="7"></rect>
+
+              <path *ngIf="item.icon === 'users'" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle *ngIf="item.icon === 'users'" cx="9" cy="7" r="4"></circle>
+              <path *ngIf="item.icon === 'users'" d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path *ngIf="item.icon === 'users'" d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+
+              <path *ngIf="item.icon === 'package'" d="M16.5 9.4 7.55 4.24"></path>
+              <path *ngIf="item.icon === 'package'" d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline *ngIf="item.icon === 'package'" points="3.29 7 12 12 20.71 7"></polyline>
+              <line *ngIf="item.icon === 'package'" x1="12" y1="22" x2="12" y2="12"></line>
+
+              <path *ngIf="item.icon === 'folder'" d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+
+              <circle *ngIf="item.icon === 'shopping-cart'" cx="9" cy="21" r="1"></circle>
+              <circle *ngIf="item.icon === 'shopping-cart'" cx="20" cy="21" r="1"></circle>
+              <path *ngIf="item.icon === 'shopping-cart'" d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+
+              <circle *ngIf="item.icon === 'settings'" cx="12" cy="12" r="3"></circle>
+              <path *ngIf="item.icon === 'settings'" d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"></path>
+            </svg>
+            <span class="nav-text" *ngIf="!isCollapsed">{{ item.label }}</span>
+          </a>
+
+          <!-- Item with submenu -->
+          <div *ngIf="item.children">
+            <button
+              class="nav-link"
+              [class.active]="item.expanded"
+              (click)="toggleSubmenu(item)"
+            >
+              <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect *ngIf="item.icon === 'layout-dashboard'" x="3" y="3" width="7" height="7"></rect>
+                <path *ngIf="item.icon === 'users'" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle *ngIf="item.icon === 'users'" cx="9" cy="7" r="4"></circle>
+                <path *ngIf="item.icon === 'package'" d="M16.5 9.4 7.55 4.24"></path>
+                <path *ngIf="item.icon === 'folder'" d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                <circle *ngIf="item.icon === 'shopping-cart'" cx="9" cy="21" r="1"></circle>
+              </svg>
+              <span class="nav-text" *ngIf="!isCollapsed">{{ item.label }}</span>
+              <svg *ngIf="!isCollapsed" class="nav-arrow" [class.rotated]="item.expanded" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Submenu -->
+            <ul class="nav-submenu" *ngIf="item.expanded && !isCollapsed">
+              <li *ngFor="let child of item.children" class="nav-submenu-item">
+                <a [routerLink]="child.route" routerLinkActive="active" class="nav-submenu-link">
+                  {{ child.label }}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- User Profile at bottom -->
+  <div class="sidebar-footer" *ngIf="!isCollapsed">
+    <div class="user-profile">
+      <div class="avatar avatar-md">
+        <span>AD</span>
+      </div>
+      <div class="user-info">
+        <div class="user-name">Admin User</div>
+        <div class="user-role">Administrador</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle button -->
+  <button class="sidebar-toggle" (click)="toggleSidebar()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline *ngIf="!isCollapsed" points="15 18 9 12 15 6"></polyline>
+      <polyline *ngIf="isCollapsed" points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </button>
+</aside>

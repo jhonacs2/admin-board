@@ -1,0 +1,94 @@
+@import '../../../../assets/styles/tokens';
+
+.user-detail-page {
+  // Styles
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.user-stats {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  margin-top: $spacing-6;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  font-size: $text-sm;
+  color: var(--muted-foreground);
+  margin-bottom: $spacing-1;
+}
+
+.stat-value {
+  font-size: $text-lg;
+  font-weight: $font-semibold;
+  color: var(--foreground);
+}
+
+.info-grid {
+  display: grid;
+  gap: $spacing-6;
+}
+
+.info-item {
+  // Styles
+}
+
+.info-label {
+  font-size: $text-sm;
+  font-weight: $font-medium;
+  color: var(--muted-foreground);
+  margin-bottom: $spacing-2;
+}
+
+.info-value {
+  font-size: $text-base;
+  color: var(--foreground);
+}
+
+.activity-list {
+  padding: $spacing-4;
+}
+
+.activity-item {
+  display: flex;
+  gap: $spacing-3;
+  padding: $spacing-4 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.activity-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--muted);
+  color: var(--primary);
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-action {
+  font-size: $text-base;
+  color: var(--foreground);
+  margin-bottom: $spacing-1;
+}
+
+.activity-date {
+  font-size: $text-sm;
+  color: var(--muted-foreground);
+}

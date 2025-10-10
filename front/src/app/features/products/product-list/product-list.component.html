@@ -1,0 +1,52 @@
+<div class="products-page">
+  <div class="page-header mb-6">
+    <div class="d-flex justify-between align-center">
+      <div>
+        <h1 class="h2">Productos</h1>
+        <p class="text-muted">Gestiona el catálogo de productos</p>
+      </div>
+      <button class="btn btn-primary btn-md">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nuevo Producto
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of products">
+              <td><strong>{{ product.name }}</strong></td>
+              <td>{{ product.category }}</td>
+              <td>\${{ product.price }}</td>
+              <td>{{ product.stock }} unidades</td>
+              <td><span class="tag" [ngClass]="getStatusClass(product.status)">{{ product.status === 'active' ? 'Disponible' : 'Agotado' }}</span></td>
+              <td>
+                <div class="table-actions">
+                  <button class="btn btn-ghost btn-icon btn-sm">Ver</button>
+                  <button class="btn btn-ghost btn-icon btn-sm">Editar</button>
+                  <button class="btn btn-ghost btn-icon btn-sm">Eliminar</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
