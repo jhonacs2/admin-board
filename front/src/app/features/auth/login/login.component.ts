@@ -1,30 +1,30 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {Router} from '@angular/router';
+import {AuthStateFacade} from "../../../core/store/auth/auth-state.facade";
+import {startWith} from "rxjs/operators";
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class LoginComponent implements OnInit {
-  loginForm: FormGroup;
-  isLoading = false;
-  errorMessage = '';
-  showPassword = false;
+export class LoginComponent {
+  public loginForm: FormGroup;
+  public isLoading = this.authStoreFacade.selectIsLoading().pipe(startWith(false));
+  public errorMessage = '';
+  public showPassword = false;
 
-  constructor(
-    private fb: FormBuilder,
-    private router: Router
-  ) {
+  constructor(private authStoreFacade: AuthStateFacade,
+              private router: Router,
+              private fb: FormBuilder) {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      email: ['admin@admin.com', [Validators.required, Validators.email]],
+      password: ['Admin123!', [Validators.required, Validators.minLength(6)]],
       rememberMe: [false]
     });
   }
-
-  ngOnInit(): void {}
 
   get email() {
     return this.loginForm.get('email');
@@ -40,17 +40,12 @@ export class LoginComponent implements OnInit {
 
   onSubmit(): void {
     if (this.loginForm.valid) {
-      this.isLoading = true;
       this.errorMessage = '';
+      this.authStoreFacade.login({
+        email: this.loginForm.get('email')?.value,
+        password: this.loginForm.get('password')?.value,
+      })
 
-      // TODO: Implement actual auth service call
-      console.log('Login form submitted:', this.loginForm.value);
-
-      // Simulate API call
-      setTimeout(() => {
-        this.isLoading = false;
-        // this.router.navigate(['/dashboard']);
-      }, 1500);
     } else {
       Object.keys(this.loginForm.controls).forEach(key => {
         const control = this.loginForm.get(key);

@@ -20,7 +20,6 @@ export interface CreateUserDto {
   password: string;
   firstName: string;
   lastName: string;
-  role: UserRole;
 }
 
 export interface UpdateUserDto {

@@ -1,31 +1,35 @@
-import { Injectable } from '@angular/core';
-import {
-  HttpRequest,
-  HttpHandler,
-  HttpEvent,
-  HttpInterceptor,
-  HttpErrorResponse
-} from '@angular/common/http';
-import { Observable, throwError, BehaviorSubject } from 'rxjs';
-import { catchError, filter, take, switchMap } from 'rxjs/operators';
-import { AuthService } from '../services/auth.service';
+import {Injectable, OnInit} from '@angular/core';
+import {HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest,} from '@angular/common/http';
+import {BehaviorSubject, Observable, throwError} from 'rxjs';
+import {catchError, filter, switchMap, take} from 'rxjs/operators';
+import {AuthStateFacade} from "../store/auth/auth-state.facade";
 
 @Injectable()
-export class AuthInterceptor implements HttpInterceptor {
-  private isRefreshing = false;
-  private refreshTokenSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+export class AuthInterceptor implements HttpInterceptor, OnInit {
+  private _isRefreshing = false;
+  private _refreshTokenSubject: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
+  private _accessTokenSubject: BehaviorSubject<string | null> = new BehaviorSubject<string | null>(null);
 
-  constructor(private authService: AuthService) {}
+  constructor(private authStateFacade: AuthStateFacade) {
+  }
 
-  intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
-    // Add token to request if available
-    const token = this.authService.getAccessToken();
-    if (token) {
-      request = this.addToken(request, token);
+  ngOnInit(): void {
+    this._getAccessToken();
+  }
+
+  public intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+    if (this.isAuthRoute(request.url)) {
+      return next.handle(request);
+    }
+
+    let accessToken: string | null = this._accessTokenSubject.value;
+
+    if (accessToken) {
+      request = this.addTokenToRequest(request, accessToken);
     }
 
     return next.handle(request).pipe(
-      catchError(error => {
+      catchError((error) => {
         if (error instanceof HttpErrorResponse && error.status === 401) {
           return this.handle401Error(request, next);
         }
@@ -34,46 +38,51 @@ export class AuthInterceptor implements HttpInterceptor {
     );
   }
 
-  private addToken(request: HttpRequest<any>, token: string): HttpRequest<any> {
+  private _getAccessToken(): void {
+    this.authStateFacade.selectAccessToken()
+      .subscribe((accessToken) => this._accessTokenSubject.next(accessToken))
+  }
+
+  private addTokenToRequest(request: HttpRequest<any>, token: string): HttpRequest<any> {
     return request.clone({
       setHeaders: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
   private handle401Error(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    if (!this.isRefreshing) {
-      this.isRefreshing = true;
-      this.refreshTokenSubject.next(null);
+    if (!this._isRefreshing) {
+      this._isRefreshing = true;
+      this._refreshTokenSubject.next(null);
 
-      const refreshToken = this.authService.getRefreshToken();
+      this.authStateFacade.refreshToken();
 
-      if (refreshToken) {
-        return this.authService.refreshToken().pipe(
-          switchMap((response: any) => {
-            this.isRefreshing = false;
-            this.refreshTokenSubject.next(response.access_token);
-            return next.handle(this.addToken(request, response.access_token));
-          }),
-          catchError((err) => {
-            this.isRefreshing = false;
-            this.authService.logout();
-            return throwError(() => err);
-          })
-        );
-      } else {
-        this.authService.logout();
-        return throwError(() => new Error('No refresh token available'));
-      }
-    } else {
-      return this.refreshTokenSubject.pipe(
-        filter(token => token != null),
+      return this._accessTokenSubject.pipe(
+        filter((token) => token !== null),
         take(1),
-        switchMap(token => {
-          return next.handle(this.addToken(request, token));
+        switchMap((token) => {
+          this._isRefreshing = false;
+          this._refreshTokenSubject.next(token);
+          return next.handle(this.addTokenToRequest(request, token!));
+        }),
+        catchError((error) => {
+          this._isRefreshing = false;
+          this.authStateFacade.logout();
+          return throwError(() => error);
         })
       );
+    } else {
+      return this._refreshTokenSubject.pipe(
+        filter((token) => token !== null),
+        take(1),
+        switchMap((token) => next.handle(this.addTokenToRequest(request, token!)))
+      );
     }
+  }
+
+  private isAuthRoute(url: string): boolean {
+    const authRoutes = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/forgot-password', '/auth/reset-password'];
+    return authRoutes.some((route) => url.includes(route));
   }
 }

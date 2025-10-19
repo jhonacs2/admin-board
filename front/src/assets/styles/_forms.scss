@@ -194,6 +194,7 @@
   align-items: center;
   cursor: pointer;
   user-select: none;
+  gap: $spacing-2;
 
   input[type="checkbox"] {
     appearance: none;
@@ -212,10 +213,10 @@
       border-color: var(--primary);
 
       &::after {
-        content: '';
+        content: "";
         position: absolute;
-        left: 5px;
-        top: 2px;
+        left: 4px;
+        top: 0;
         width: 6px;
         height: 10px;
         border: solid var(--primary-foreground);
@@ -398,6 +399,7 @@
 .input-group {
   display: flex;
   align-items: stretch;
+  position: relative;
 
   .input {
     flex: 1;

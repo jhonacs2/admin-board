@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
-import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import {Injectable} from '@angular/core';
+import {ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot} from '@angular/router';
+import {AuthService} from "../../features/auth/services/auth.service";
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +9,8 @@ export class AuthGuard implements CanActivate {
   constructor(
     private router: Router,
     private authService: AuthService
-  ) {}
+  ) {
+  }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     const currentUser = this.authService.currentUserValue;
@@ -29,7 +30,7 @@ export class AuthGuard implements CanActivate {
     }
 
     // Not logged in, redirect to login page with return url
-    this.router.navigate(['/auth/login'], { queryParams: { returnUrl: state.url } });
+    this.router.navigate(['/auth/login'], {queryParams: {returnUrl: state.url}});
     return false;
   }
 }

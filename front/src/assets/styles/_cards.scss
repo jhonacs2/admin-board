@@ -217,7 +217,7 @@
   border-radius: $radius-none;
   margin-bottom: $spacing-4;
   display: flex;
-  align-items: start;
+  align-items: center;
   gap: $spacing-3;
 
   .alert-icon {
@@ -227,6 +227,8 @@
   }
 
   .alert-content {
+    display: flex;
+    gap: $spacing-3;
     flex: 1;
 
     .alert-title {
