@@ -19,10 +19,8 @@ export class ErrorInterceptor implements HttpInterceptor {
         let errorMessage = 'An error occurred';
 
         if (error.error instanceof ErrorEvent) {
-          // Error del lado del cliente
           errorMessage = `Client Error: ${error.error.message}`;
         } else {
-          // Error del lado del servidor
           if (error.status === 0) {
             errorMessage = 'No connection to server. Please check your internet connection.';
           } else if (error.status === 400) {

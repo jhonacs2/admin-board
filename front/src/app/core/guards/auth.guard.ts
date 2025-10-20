@@ -1,36 +1,87 @@
 import {Injectable} from '@angular/core';
-import {ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot} from '@angular/router';
-import {AuthService} from "../../features/auth/services/auth.service";
+import {ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree} from '@angular/router';
+import {Observable, of, race} from 'rxjs';
+import {catchError, map, switchMap, take, timeout} from 'rxjs/operators';
+import {TokenService} from '../services/token.service';
+import * as AuthActions from '../store/auth/auth.actions';
+import {Actions, ofType} from '@ngrx/effects';
+import {AuthStateFacade} from "../store/auth/auth-state.facade";
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuard implements CanActivate {
-  constructor(
-    private router: Router,
-    private authService: AuthService
-  ) {
+  constructor(private authStateFacade: AuthStateFacade,
+              private tokenService: TokenService,
+              private actions$: Actions,
+              private router: Router) {
   }
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
-    const currentUser = this.authService.currentUserValue;
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> | boolean | UrlTree {
+    const refreshTokenExists = this.tokenService.hasRefreshToken();
 
-    if (currentUser && this.authService.isAuthenticated()) {
-      // Check if route requires specific role
-      const requiredRoles = route.data['roles'] as Array<string>;
-      if (requiredRoles && requiredRoles.length > 0) {
-        if (!this.authService.hasAnyRole(requiredRoles)) {
-          // User doesn't have required role, redirect to unauthorized page
-          this.router.navigate(['/unauthorized']);
-          return false;
-        }
-      }
-      // User is authenticated and has required role (if any)
-      return true;
+    if (!refreshTokenExists) {
+      return this.router.createUrlTree(['/auth/login'], {
+        queryParams: {returnUrl: state.url}
+      });
     }
 
-    // Not logged in, redirect to login page with return url
-    this.router.navigate(['/auth/login'], {queryParams: {returnUrl: state.url}});
-    return false;
+    return this.authStateFacade.selectIsAuth().pipe(
+      take(1),
+      switchMap(isAuthenticated => {
+        if (!isAuthenticated) {
+          return this.tryRefreshToken(route, state);
+        }
+
+        return this.checkAccess(route);
+      })
+    );
+  }
+
+  private tryRefreshToken(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> {
+    this.authStateFacade.refreshToken()
+
+    return race(
+      this.actions$.pipe(
+        ofType(AuthActions.refreshTokenSuccess, AuthActions.loadUserFromTokenSuccess),
+        take(1),
+        switchMap(() => this.checkAccess(route))),
+
+      this.actions$.pipe(
+        ofType(AuthActions.refreshTokenFailure),
+        take(1),
+        map(() => this.router.createUrlTree(['/auth/login'], {
+          queryParams: {returnUrl: state.url}
+        }))
+      )
+    ).pipe(
+      timeout(8000),
+      catchError(() => {
+        return of(this.router.createUrlTree(['/auth/login'], {
+          queryParams: {returnUrl: state.url}
+        }));
+      })
+    );
+  }
+
+  private checkAccess(route: ActivatedRouteSnapshot): Observable<boolean | UrlTree> {
+    const requiredRoles = route.data['roles'] as Array<string>;
+    if (requiredRoles && requiredRoles.length > 0) {
+      return this.checkUserRole(requiredRoles);
+    }
+
+    return of(true);
+  }
+
+  private checkUserRole(requiredRoles: string[]): Observable<boolean | UrlTree> {
+    return this.authStateFacade.selectUser().pipe(
+      take(1),
+      map(user => {
+        if (!user || !requiredRoles.includes(user.role)) {
+          return this.router.createUrlTree(['/unauthorized']);
+        }
+        return true;
+      })
+    );
   }
 }

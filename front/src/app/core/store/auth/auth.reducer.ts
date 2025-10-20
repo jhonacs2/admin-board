@@ -73,7 +73,9 @@ export const authReducer = createReducer(
   on(AuthActions.refreshTokenSuccess, (state, { accessToken }) => ({
     ...state,
     accessToken,
+    isAuthenticated: true,
     loading: false,
+    error: null,
   })),
 
   on(AuthActions.refreshTokenFailure, (state, { error }) => ({

@@ -1,14 +1,22 @@
 import {Injectable} from "@angular/core";
 import {Store} from "@ngrx/store";
-import {LoginRequest} from "./auth.models";
+import {LoginRequest, User} from "./auth.models";
 import {login, register} from "./auth.actions";
 import {AppState} from "../app.state";
-import {selectAccessToken, selectAuthError, selectAuthLoading} from "./auth.selectors";
+import {
+  selectAccessToken,
+  selectAuthError,
+  selectAuthLoading,
+  selectIsAuthenticated,
+  selectUser
+} from "./auth.selectors";
 import {Observable} from "rxjs";
 import {CreateUserDto} from "../../../interfaces/user.model";
 import * as AuthActions from '../../store/auth/auth.actions';
 
-@Injectable({providedIn: 'root'})
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthStateFacade {
   constructor(private store: Store<AppState>) {
   }
@@ -39,5 +47,13 @@ export class AuthStateFacade {
 
   public selectAccessToken(): Observable<string | null> {
     return this.store.select(selectAccessToken);
+  }
+
+  public selectIsAuth(): Observable<boolean> {
+    return this.store.select(selectIsAuthenticated);
+  }
+
+  public selectUser(): Observable<User | null> {
+    return this.store.select(selectUser);
   }
 }

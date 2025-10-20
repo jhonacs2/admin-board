@@ -5,7 +5,7 @@ import {UserFormComponent} from "./user-form/user-form.component";
 import {UserDetailComponent} from "./user-detail/user-detail.component";
 import {UsersRoutesModule} from "./users-routes.module";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {UsersService} from "./services/users.service";
+import {UsersService} from "../../core/services/users.service";
 
 
 @NgModule({

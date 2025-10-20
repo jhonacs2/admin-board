@@ -1,13 +1,11 @@
 @import '../../../../assets/styles/tokens';
 
-// Dashboard Layout
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
   background-color: var(--background);
 }
 
-// Sidebar Aside
 .dashboard-aside {
   width: 280px;
   background-color: var(--card);
@@ -30,7 +28,6 @@
   }
 }
 
-// Aside Header
 .aside-header {
   padding: $spacing-6;
   border-bottom: 1px solid var(--border);
@@ -54,7 +51,6 @@
   }
 }
 
-// Aside Navigation
 .aside-nav {
   flex: 1;
   overflow-y: auto;
